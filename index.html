@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>SSC JE Civil Tracker</title>
+<meta name="claude:search" content="SSC JE Civil study tracker app. Pick a subject, write what you studied each day, tick syllabus topics, see progress, keep book-wise notes. Warm off-white and indigo phone layout with bottom navigation.">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--line:#ddd3c0;--text:#2b2b2b;--mut:#6f685c;--blue:#24527a;--on:#fff;--green:#3f7d58;--kaki:#b9501f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17191d;--card:#23272d;--line:#3a4048;--text:#ece7dc;--mut:#a39d91;--blue:#8ab8dd;--on:#14202b;--green:#8cc59a;--kaki:#e8946a}}
+:root[data-theme=dark]{--bg:#17191d;--card:#23272d;--line:#3a4048;--text:#ece7dc;--mut:#a39d91;--blue:#8ab8dd;--on:#14202b;--green:#8cc59a;--kaki:#e8946a}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:8px}.cal button{background:none;border:1px solid transparent;border-radius:8px;color:inherit;padding:7px 0}.cal .has{background:var(--green);color:var(--on)}.cal .sel{border-color:var(--kaki);border-width:2px}.cal button:disabled{opacity:.35}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--text);font:15px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:14px 14px 90px}h1{font-size:20px;margin-bottom:12px}small{color:var(--mut)}
+.c{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;color:inherit;font:inherit;text-align:left}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;margin-top:8px}
+input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--green)}
+button.b{background:var(--blue);color:var(--on);border:0;border-radius:10px;padding:10px 14px;font:700 14px system-ui;margin-top:8px}
+.chip{display:inline-block;border:1px solid var(--green);color:var(--green);background:none;border-radius:20px;padding:4px 10px;margin:8px 6px 0 0;font-size:13px}
+.bar{height:7px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:8px 0;font-size:20px}nav span{display:block;font-size:11px}nav .on{color:var(--blue);font-weight:700}
+body.syl{--blue:var(--green)}body.syl .c{border-left:6px solid var(--green)}body.syl h1{background:var(--green);color:var(--on);padding:12px;border-radius:12px}body.syl h1 .b{border:1px solid var(--on)}
+img{max-width:100%;border-radius:10px;margin-top:8px}
+</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#24527a"></head><body><main id="m"></main><nav id="n"></nav>
+<script>
+const APP=true;
+const SYL={"Engineering Mechanics": "Force system & equilibrium|Free body diagram|Friction|Centroid & centre of gravity|Moment of inertia|Kinematics & kinetics|Work, power, energy", "Solid Mechanics (SOM)": "Stress & strain|Elastic constants|SFD & BMD|Bending stress|Shear stress|Principal stress & Mohr circle|Torsion|Columns (Euler, Rankine)|Deflection of beams|Thin cylinders", "Structural Analysis": "Determinacy & indeterminacy|Trusses|Arches|Slope deflection|Moment distribution|Influence lines|Energy methods", "Construction Materials & Management": "Stones|Bricks|Lime|Cement & tests|Aggregates|Timber|Paints & varnish|Concrete technology & mix design|Admixtures|CPM & PERT|Safety & site management", "Estimating, Costing & Valuation": "Types of estimate|Units of measurement|Centre line & long-short wall method|Rate analysis|Earthwork calculation|Specifications|Depreciation|Valuation methods", "Concrete Structures (RCC)": "Working stress method|Limit state method|Singly & doubly reinforced beams|T-beams|Shear, bond & development length|Slabs|Columns|Footings|Retaining walls|Prestressed concrete", "Steel Structures": "Steel sections & IS 800|Riveted & bolted joints|Welded joints|Tension members|Compression members|Beams|Plate girder|Column bases|Roof trusses", "Surveying": "Principles & chain survey|Compass survey|Levelling|Contouring|Theodolite & traverse|Tacheometry|Plane table|Curves|Areas & volumes|Total station, GPS, remote sensing", "Soil Mechanics": "Origin & classification|Phase relations|Index properties|Permeability & seepage|Effective stress|Compaction|Consolidation|Shear strength|Earth pressure|Slope stability|Bearing capacity|Shallow & pile foundations|Site investigation", "Fluid Mechanics & Hydraulics": "Fluid properties|Pressure & manometers|Hydrostatic forces|Buoyancy & floatation|Kinematics of flow|Bernoulli equation|Venturimeter & orificemeter|Pitot tube|Orifices & mouthpieces|Notches & weirs|Laminar & turbulent flow|Pipe flow losses|Open channel flow|Pumps|Turbines", "Hydrology & Irrigation": "Hydrological cycle & rainfall|Runoff & hydrograph|Ground water & wells|Water requirement, duty & delta|Irrigation methods|Canal design (Kennedy, Lacey)|Canal lining & water logging|Diversion headworks|Cross drainage works|Dams & spillways", "Environmental Engineering": "Water demand & sources|Water quality|Water treatment|Water distribution|Sewerage systems & sewer design|Sewer appurtenances|BOD & COD|Sewage treatment|Solid waste|Air & noise pollution", "Transportation Engineering": "Highway planning|Geometric design|Highway materials & tests|Flexible pavement|Rigid pavement|Construction & maintenance|Traffic surveys & flow|Intersections, signals & signs|Road safety", "Reasoning": "Analogy|Classification|Series|Coding-decoding|Blood relations|Direction sense|Syllogism|Venn diagrams|Order & ranking|Non-verbal reasoning|Visual memory & observation", "Maths (Non-tech)": "Number system|Simplification|Percentage|Ratio & proportion|Average|Profit, loss & discount|SI & CI|Time & work|Time, speed & distance|Algebra|Geometry|Mensuration|Trigonometry|Data interpretation", "GS: History": "Indus Valley Civilisation|Vedic age|Buddhism & Jainism|Maurya & Gupta empire|Delhi Sultanate|Mughal empire|Bhakti & Sufi movement|Marathas|Advent of Europeans|Revolt of 1857|Social reform movements|Indian National Congress|Gandhian movements|Governor Generals & Viceroys|Art & culture (dance, music, temples)", "GS: Geography": "Solar system|Latitude, longitude & time|Earth structure & rocks|Atmosphere & climate|Oceans|India: location & states|Mountains & passes|River systems & dams|Monsoon|Soils|Forests & national parks|Agriculture & crops|Minerals & industries|Transport|Census", "GS: Polity": "Making of Constitution|Preamble|Schedules & Parts|Fundamental Rights|DPSP & Fundamental Duties|President & Vice President|PM & Council of Ministers|Parliament|Supreme Court & High Courts|Governor & State Legislature|Panchayati Raj|Constitutional bodies|Emergency provisions|Important amendments", "GS: Economy": "Basic concepts|National income (GDP, GNP)|Five Year Plans & NITI Aayog|Budget & fiscal policy|Taxes & GST|RBI & monetary policy|Banking|Inflation|Poverty & unemployment|Government schemes|International organisations", "GS: Physics": "Units & measurement|Motion & force|Work, energy & power|Gravitation|Pressure|Heat & temperature|Sound|Light & optics|Electricity|Magnetism|Modern physics", "GS: Chemistry": "Matter|Atomic structure|Periodic table|Chemical bonding|Acids, bases & salts|Metals & non-metals|Carbon compounds|Chemistry in daily life", "GS: Biology": "Cell|Tissues|Digestion|Blood & circulation|Respiration|Nervous system & hormones|Reproduction|Vitamins & nutrition|Diseases|Plant physiology|Classification of living things", "GS: Environment & Current Affairs": "Ecosystem|Biodiversity|Pollution|Climate change & conventions|Current: national|Current: international|Awards & honours|Sports|Books & authors|Important days|Science & technology news"};
+let D={log:{},done:{},rev:{},books:[],exam:"",target:3,closed:{},extra:{},add:{}};
+try{Object.assign(D,JSON.parse(localStorage.getItem("je6"))||{})}catch(e){}
+let tab="sub",cur=null,book=null,sel="",mon="",msg="";
+const save=()=>{try{localStorage.setItem("je6",JSON.stringify(D));msg=""}catch(e){msg="Save nahi hua: storage full ya band hai."}};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const now=()=>new Date(Date.now()-72e5),today=()=>iso(now());
+const nice=s=>new Date(s+"T12:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const OLDGK="GK / General Studies";
+if(D.log[OLDGK]||Object.keys(D.done).some(k=>k.startsWith(OLDGK+"::")))D.extra[OLDGK]="History|Geography|Indian Polity & Constitution|Economy|Physics|Chemistry|Biology|Environment|Current affairs|Static GK|Sports, awards & books";
+let names=[];
+const refresh=()=>names=Object.keys(SYL).concat(Object.keys(D.extra));
+const tp=s=>((SYL[names[s]]??D.extra[names[s]])||"").split("|").concat(D.add[names[s]]||[]).filter(Boolean),key=(s,i)=>names[s]+"::"+tp(s)[i];
+const count=s=>tp(s).filter((x,i)=>D.done[key(s,i)]).length;
+const entry=(s,d)=>((D.log[names[s]]??={})[d]??={text:"",ok:false});
+const $=id=>document.getElementById(id),clean=v=>v.trim().replace(/\||::/g," ");
+const prog=s=>`<div class="bar"><i style="width:${count(s)/tp(s).length*100}%"></i></div>`;
+const chips=(s,d,edit)=>tp(s).map((x,i)=>D.done[key(s,i)]===d?`<button class="chip" ${edit?`onclick="untick(${i})"`:"disabled"}>✓ ${esc(x)}${edit?" ✕":""}</button>`:"").join("");
+const list=(open)=>names.map((n,s)=>!!D.closed[n]===open?"":`<button class="c" onclick="openSub(${s})"><span class="row"><b>${esc(n)}</b><small>${count(s)}/${tp(s).length} ›</small></span>${prog(s)}</button>`).join("");
+const head=t=>`<h1><button class="b" onclick="cur=null;book=null;draw()" aria-label="Wapas">←</button> ${esc(t)}</h1>`;
+const nav=()=>`<div class="row"><button class="b" onclick="move(-1)" aria-label="Pichhla mahina">‹</button><b>${new Date(mon+"-15").toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</b><button class="b" onclick="move(1)" aria-label="Agla mahina">›</button></div>`;
+const dim=()=>new Date(+mon.slice(0,4),+mon.slice(5),0).getDate(),day=i=>mon+"-"+String(i).padStart(2,"0");
+const V={
+sub(){
+ if(cur===null){const c=list(false);return `<h1>Subjects</h1>${list(true)}${c?`<details><summary>Band kiye hue subjects</summary>${c}</details>`:""}<div class="c"><b>Naya subject</b><input id="sn" placeholder="Subject ka naam"><textarea id="st" placeholder="Topics, har line mein ek"></textarea><button class="b" onclick="newSub()">Start karein</button></div>`}
+ const n=names[cur],t=today(),L=D.log[n]||{},e=L[sel]||{text:"",ok:false},edit=sel===t&&!D.closed[n];
+ const has=d=>L[d]?.text||L[d]?.ok||tp(cur).some((x,i)=>D.done[key(cur,i)]===d);
+ const blank=(new Date(mon+"-01T12:00").getDay()+6)%7;
+ let cal=["M","T","W","T","F","S","S"].map(x=>`<small>${x}</small>`).join("")+"<i></i>".repeat(blank);
+ for(let i=1;i<=dim();i++){const d=day(i);cal+=`<button class="${has(d)?"has":""} ${d===sel?"sel":""}" ${d>t?"disabled":""} onclick="sel='${d}';draw()">${i}</button>`}
+ return head(n)+`<div class="c">${nav()}<div class="cal">${cal}</div></div>
+ <div class="c"><div class="row"><b>${nice(sel)}${sel===t?" (Aaj)":""}</b><label class="row"><small>${edit?"Complete":"🔒 Complete"}</small><input type="checkbox" ${e.ok?"checked":""} ${edit?"":"disabled"} onchange="entry(cur,sel).ok=this.checked;save();draw()"></label></div>
+ <textarea rows="4" ${edit?"":"readonly"} placeholder="${edit?"Aaj kya padha":"Kuchh nahi likha"}" oninput="entry(cur,sel).text=this.value;save()">${esc(e.text)}</textarea>
+ ${edit?`<select onchange="tick(+this.value)"><option value="">+ Syllabus se topic chunein</option>${tp(cur).map((x,i)=>D.done[key(cur,i)]?"":`<option value="${i}">${esc(x)}</option>`).join("")}</select>`:""}${chips(cur,sel,edit)}</div>
+ <button class="b" onclick="D.closed[names[cur]]=!D.closed[names[cur]];save();draw()">${D.closed[n]?"Subject dobara chalu karein":"Subject band karein (khatam)"}</button>`;
+},
+syl(){
+ if(cur===null)return `<h1>Syllabus</h1>`+list(true)+list(false);
+ return head(names[cur])+`<div class="c">${count(cur)}/${tp(cur).length} complete${prog(cur)}</div>`+tp(cur).map((x,i)=>`<label class="c row"><span>${esc(x)}<br><small>${D.done[key(cur,i)]||""}</small></span><input type="checkbox" ${D.done[key(cur,i)]?"checked":""} onchange="flip(this,${i})"></label>`).join("")+`<div class="c"><input id="nt" placeholder="Naya topic / unit"><button class="b" onclick="newTopic()">Add</button></div>`;
+},
+prog(){
+ const keys=names.flatMap((n,s)=>tp(s).map((x,i)=>key(s,i))),done=keys.filter(k=>D.done[k]),left=keys.filter((k,i)=>!D.done[k]&&!D.closed[k.split("::")[0]]).length;
+ const per=Array.from({length:dim()},(_,i)=>day(i+1)>today()?null:done.filter(k=>D.done[k]===day(i+1)).length);
+ const max=Math.max(1,D.target,...per),x=i=>24+i*(290/(dim()-1)),y=v=>130-v/max*115;
+ const act=per.map((v,i)=>v===null?"":x(i)+","+y(v)).join(" ");
+ const set=new Set(Object.values(D.done));let st=0,d=now();if(!set.has(iso(d)))d.setDate(d.getDate()-1);while(set.has(iso(d))){st++;d.setDate(d.getDate()-1)}
+ const ex=D.exam?Math.round((new Date(D.exam)-new Date(today()))/864e5):0;
+ const due=done.filter(k=>{const r=D.rev[k]||{n:0,last:D.done[k]};return r.n<3&&(new Date(today())-new Date(r.last))/864e5>=[1,7,30][r.n]});
+ return `<h1>Progress</h1><div class="c"><b>${done.length}</b> topics complete, <b>${left}</b> bache. Streak ${st} din.</div>
+ <div class="c">${nav()}<svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Target aur actual topics"><text x="2" y="20" font-size="10" fill="currentColor">${max}</text><text x="2" y="133" font-size="10" fill="currentColor">0</text><line x1="24" x2="314" y1="${y(D.target)}" y2="${y(D.target)}" stroke="var(--kaki)" stroke-width="2" stroke-dasharray="6 4"/><polyline points="${act}" fill="none" stroke="var(--green)" stroke-width="2.5"/>${per.map((v,i)=>v===null?"":`<circle cx="${x(i)}" cy="${y(v)}" r="2.5" fill="var(--green)"/>`).join("")}<text x="24" y="146" font-size="10" fill="currentColor">1</text><text x="300" y="146" font-size="10" fill="currentColor">${dim()}</text></svg><small><b style="color:var(--kaki)">- - Target</b> &nbsp; <b style="color:var(--green)">— Aapne kiye</b></small>
+ <p>Roz ka target (topics)<input type="number" min="1" max="30" value="${D.target}" onchange="D.target=Math.min(30,Math.max(1,+this.value||1));save();draw()"></p></div>
+ <div class="c"><b>Exam date</b><input type="date" value="${D.exam}" onchange="D.exam=this.value;save();draw()"><p>${ex>0?ex+" din bache, roz "+Math.ceil(left/ex)+" topic chahiye":""}</p></div>
+ <div class="c"><b>Aaj ka revision</b>${due.map(k=>`<div class="row"><span>${esc(k.replace("::",": "))}</span><button class="chip" onclick="revise(${keys.indexOf(k)})">Ho gaya</button></div>`).join("")||"<p><small>Kuchh baaki nahi.</small></p>"}</div>`+(APP?`<div class="c"><b>Backup</b><br><button class="b" onclick="backup()">Backup download</button><p>Restore file chunein<input type="file" onchange="restore(this.files[0])"></p></div>`:"");
+},
+note(){
+ const b=D.books.find(b=>b.id===book);
+ if(!b)return `<h1>Meri books</h1>`+D.books.map(b=>`<button class="c row" onclick="book=${b.id};draw()"><b>📖 ${esc(b.name)}</b><small>${b.notes.length} notes ›</small></button>`).join("")+`<div class="c"><input id="bn" placeholder="Nayi book ka naam"><button class="b" onclick="newBook()">Book banayein</button></div>`;
+ return head(b.name)+`<div class="c"><textarea id="nx" rows="3" placeholder="Note likhein"></textarea><input id="np" type="file" accept="image/*"><button class="b" onclick="addNote()">Save</button></div>`+b.notes.map((n,i)=>`<div class="c"><div class="row"><small>${esc(n.d)}</small><button class="chip" onclick="delNote(this,${i})">Delete</button></div><p>${esc(n.t)}</p>${n.img?`<img src="${esc(n.img)}" alt="Note photo">`:""}</div>`).join("");
+}
+};
+function draw(){
+ refresh();
+ document.body.className=tab==="syl"?"syl":"";
+ $("m").innerHTML=(msg?`<p class="c">${msg}</p>`:"")+V[tab]();
+ $("n").innerHTML=[["sub","📚","Subjects"],["syl","📘","Syllabus"],["prog","📊","Progress"],["note","📝","Notes"]].map(([k,i,l])=>`<button class="${k===tab?"on":""}" onclick="tab='${k}';cur=book=null;mon=today().slice(0,7);draw()">${i}<span>${l}</span></button>`).join("");
+}
+function openSub(s){cur=s;sel=today();mon=sel.slice(0,7);draw();scrollTo(0,0)}
+function move(k){const d=new Date(+mon.slice(0,4),+mon.slice(5)-1+k,1);mon=iso(d).slice(0,7);draw()}
+function tick(i){D.done[key(cur,i)]=today();save();draw()}
+function untick(i){delete D.done[key(cur,i)];delete D.rev[key(cur,i)];save();draw()}
+function flip(el,i){const d=D.done[key(cur,i)];if(el.checked)return tick(i);if(d!==today()&&!el.dataset.sure){el.checked=true;el.dataset.sure=1;el.previousElementSibling.append(" Hatane ke liye dobara tap karein");return}untick(i)}
+function newSub(){const n=clean($("sn").value);if(!n||names.includes(n))return;D.extra[n]=$("st").value.split("\n").map(clean).filter(Boolean).join("|");save();draw()}
+function newTopic(){const v=clean($("nt").value);if(!v||tp(cur).includes(v))return;(D.add[names[cur]]??=[]).push(v);save();draw()}
+function newBook(){const n=$("bn").value.trim();if(!n)return;D.books.push({id:Date.now(),name:n,notes:[]});save();draw()}
+function revise(i){const k=names.flatMap((n,s)=>tp(s).map((x,j)=>key(s,j)))[i];D.rev[k]={n:(D.rev[k]?.n||0)+1,last:today()};save();draw()}
+function backup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="JE_backup_"+today()+".json";a.click()}
+async function restore(f){
+ if(!f)return;
+ try{
+  const j=JSON.parse((await f.text()).replace(/^\uFEFF/,"").trim());
+  if(!["done","books","log","syllabus","booksList","gridByDate"].some(k=>j[k]))throw 0;
+  let days=0,ticks=0,bk=0;
+  const note=(n,d,text,ok)=>{const L=D.log[n]??={},e=L[d]??={text:"",ok:false};if(text&&!e.text.includes(text))e.text=[e.text,text].filter(Boolean).join("\n");e.ok=e.ok||!!ok;days++};
+  const tickIn=(k,d)=>{D.done[k]??=d;ticks++};
+  const addBook=(id,name,notes)=>{let b=D.books.find(x=>x.id===id);if(!b)D.books.push(b={id,name,notes:[]});for(const x of notes)if(!b.notes.some(y=>y.d===x.d&&y.t===x.t&&y.img===x.img))b.notes.push(x);bk++};
+  for(const[n,L]of Object.entries(j.log||{}))for(const[d,e]of Object.entries(L))note(n,d,e.text,e.ok);
+  for(const[k,d]of Object.entries(j.done||{}))tickIn(k,d);
+  for(const b of j.books||[])addBook(b.id,b.name,b.notes);
+  for(const k of["rev","closed","extra","add"])Object.assign(D[k],j[k]||{});
+  if(j.exam)D.exam=j.exam;if(j.target)D.target=j.target;
+  // purane tracker ki backup
+  for(const[k,v]of Object.entries(j.syllabus?.done||{}))tickIn(k,v.d);
+  for(const b of j.booksList||[])addBook(+b.id,b.title,(b.points||[]).map(p=>({d:p.date,t:p.text||"",img:p.url||""})));
+  const MAP={"IRRIGATION & HYDROLOGY":"Hydrology & Irrigation","BUILDING MATERIALS & CONST.":"Construction Materials & Management","FLUID MECHANICS & MACHINERY":"Fluid Mechanics & Hydraulics","REINFORCED CONCRETE (RCC)":"Concrete Structures (RCC)","DESIGN OF STEEL STRUCTURES":"Steel Structures","SOIL MECHANICS & FOUNDATION":"Soil Mechanics"};
+  for(const[k,v]of Object.entries(j.gridByDate||{})){
+   if(!v.text&&!v.done)continue;
+   const[id,d]=k.split("_"),old=(j.subjects||[]).find(x=>String(x.id)===id);if(!old)continue;
+   const n=MAP[old.name.toUpperCase()]||clean(old.name);if(!(n in SYL))D.extra[n]??="";
+   note(n,d,v.text,v.done);
+  }
+  save();if(!msg)msg=`✅ Restore ho gaya: ${days} diary entry, ${ticks} topic tick, ${bk} book.`;
+ }catch(e){msg="❌ Ye backup file padhi nahi ja saki."}
+ draw();scrollTo(0,0);
+}
+function addNote(){
+ const b=D.books.find(b=>b.id===book),t=$("nx").value.trim(),f=$("np").files[0];
+ const add=img=>{b.notes.unshift({d:today(),t,img});save();if(msg)b.notes.shift();draw()};
+ if(!f){if(t)add("");return}
+ const im=new Image();
+ im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);add(c.toDataURL("image/jpeg",.7))};
+ im.src=URL.createObjectURL(f);
+}
+function delNote(b,i){if(b.dataset.sure){D.books.find(b=>b.id===book).notes.splice(i,1);save();draw()}else{b.dataset.sure=1;b.textContent="Pakka delete?"}}
+mon=today().slice(0,7);draw();
+if(APP){navigator.serviceWorker?.register("sw.js");navigator.storage?.persist?.()}
+</script></body></html>
